@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Chat &amp; Streaming Thread — NovaThread</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Deep Obsidian Collapsible Sidebar -->
+    <aside id="sidebar" class="hidden lg:flex w-64 shrink-0 min-h-screen bg-sidebar text-on-sidebar border-r border-sidebar-border flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="./index.html" class="flex items-center gap-gutter-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-warm-terracotta rounded">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="#EA580C"/>
+              <path d="M14 5L22 19H6L14 5Z" stroke="#FAF9F6" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M14 11L18.5 19H9.5L14 11Z" stroke="#FAF9F6" stroke-width="1.25" stroke-linejoin="round" stroke-opacity="0.8"/>
+              <circle cx="14" cy="16" r="1.5" fill="#FAF9F6"/>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar tracking-tight">NovaThread</span>
+          </a>
+          <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <a
+          href="./index.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-warm-terracotta focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New Thread</span>
+        </a>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[16px] text-on-sidebar-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            aria-label="Search threads"
+            placeholder="Search threads..."
+            class="w-full pl-9 pr-10 py-gutter-xs rounded bg-sidebar-surface border border-sidebar-border text-on-sidebar font-body text-body-sm placeholder:text-on-sidebar-muted focus:border-warm-terracotta focus:ring-1 focus:ring-warm-terracotta"
+          >
+          <span class="font-mono text-mono-sm text-on-sidebar-muted absolute right-2.5 pointer-events-none">⌘K</span>
+        </div>
+
+        <nav aria-label="Thread history" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Today</span>
+            <a href="./chat.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-sidebar-surface text-on-sidebar border border-sidebar-border">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold truncate">WASI 0.2 Component Model Benchmarks</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Postgres 17 JSON_TABLE Migration</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Rust Arena Allocator vs Zig</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Yesterday</span>
+            <a href="./research.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Tavily RAG Chunking Strategy</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">React 19 Server Actions Cache</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Previous 7 Days</span>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Distributed Consensus Raft Notes</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">WebGPU Compute Shader Intro</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-sidebar-border">
+        <a href="./settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar transition-colors duration-state-change ease-state-change">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Models &amp; Settings</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-sidebar-surface border border-sidebar-border flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">AM</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate">Aarav Mehta</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">Pro · Multi-LLM</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Conversation Stage -->
+    <div class="flex-1 flex flex-col min-h-screen bg-surface">
+      <!-- Thread Header -->
+      <header class="bg-surface border-b border-stone-border px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-stone-border bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">WASI 0.2 Component Model Benchmarks</h1>
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant bg-surface-container-low border border-stone-border px-gutter-sm py-gutter-xs rounded-full tabular-nums">claude-3.7 · 1.4s</span>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <a href="./research.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-stone-border text-on-surface font-label text-label-md hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">travel_explore</span>
+            <span data-design-text-token="label-md">Research Mode</span>
+          </a>
+          <a href="./shared.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-stone-border text-on-surface font-label text-label-md hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+            <span data-design-text-token="label-md">Share</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Scrollable Thread Body -->
+      <main class="flex-1 px-gutter-lg py-gutter-xl flex flex-col items-center">
+        <div class="w-full max-w-3xl flex flex-col gap-gutter-xl">
+          <!-- User Message -->
+          <article aria-label="User prompt" class="flex flex-col gap-gutter-xs items-end">
+            <div class="bg-surface-container-low border border-stone-border rounded-md px-gutter-lg py-gutter-md max-w-2xl">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                Compare WASI 0.2 Component Model cold-start latency and memory overhead against Firecracker microVMs, and show a minimal Rust guest component exporting a typed interface.
+              </p>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">Aarav Mehta · 10:42 AM</span>
+          </article>
+
+          <!-- AI Response -->
+          <article aria-label="Assistant response" class="flex flex-col gap-gutter-md">
+            <!-- Streaming / Grounded Status Strip -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-sage-emerald">
+                <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">verified</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md">Verified with 4 web sources</span>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">claude-3.7-sonnet · 1.4s · 642 tok</span>
+            </div>
+
+            <!-- Collapsible Web Sources Strip -->
+            <div class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md">
+              <button
+                id="sources-toggle"
+                type="button"
+                aria-expanded="true"
+                class="w-full flex items-center justify-between text-left"
+              >
+                <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface">Web Sources (4)</span>
+                <span id="sources-chevron" class="material-symbols-outlined text-[18px] text-on-surface-variant" aria-hidden="true">expand_less</span>
+              </button>
+              <div id="sources-strip" class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm mt-gutter-sm pt-gutter-sm border-t border-stone-border">
+                <a href="./research.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low hover:border-warm-terracotta border border-transparent transition-colors duration-state-change ease-state-change">
+                  <span class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-1.5 py-0.5 rounded">1</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">WASI 0.2 Component Spec</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">bytecodealliance.org</div>
+                  </div>
+                </a>
+                <a href="./research.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low hover:border-warm-terracotta border border-transparent transition-colors duration-state-change ease-state-change">
+                  <span class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-1.5 py-0.5 rounded">2</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Wasmtime Instance Benchmarks</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">wasmtime.dev</div>
+                  </div>
+                </a>
+                <a href="./research.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low hover:border-warm-terracotta border border-transparent transition-colors duration-state-change ease-state-change">
+                  <span class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-1.5 py-0.5 rounded">3</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Spin &amp; MicroVM Cold Starts</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">fermyon.com</div>
+                  </div>
+                </a>
+                <a href="./research.html" class="flex items-center gap-gutter-sm p-gutter-sm rounded bg-surface-container-low hover:border-warm-terracotta border border-transparent transition-colors duration-state-change ease-state-change">
+                  <span class="font-mono text-mono-sm text-on-secondary-container bg-secondary-container px-1.5 py-0.5 rounded">4</span>
+                  <div class="min-w-0">
+                    <div data-design-text-token="label-md" class="font-label text-label-md text-on-surface truncate">Firecracker VMM Footprint</div>
+                    <div data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">firecracker-microvm.github.io</div>
+                  </div>
+                </a>
+              </div>
+            </div>
+
+            <!-- Rich Markdown Synthesis -->
+            <div class="flex flex-col gap-gutter-md max-w-prose">
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                WASI 0.2 components instantiate in <strong class="font-semibold">under 1.2 ms</strong> using Wasmtime's copy-on-write linear memory pooling, whereas Firecracker microVMs typically require <strong class="font-semibold">95–125 ms</strong> to boot a minimal Linux kernel and userland
+                <a href="./research.html" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm align-baseline">[1]</a>
+                <a href="./research.html" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm align-baseline">[2]</a>.
+              </p>
+
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                Per-instance memory overhead also diverges sharply: a compiled WASI 0.2 component consumes roughly <strong class="font-semibold">1.8–4 MB</strong> of resident memory, while Firecracker reserves a minimum of <strong class="font-semibold">128 MB</strong> per microVM guest
+                <a href="./research.html" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm align-baseline">[3]</a>
+                <a href="./research.html" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm align-baseline">[4]</a>.
+              </p>
+            </div>
+
+            <!-- Syntax-Highlighted Code Block -->
+            <div class="bg-deep-obsidian text-on-sidebar rounded-md border border-sidebar-border overflow-hidden">
+              <div class="flex items-center justify-between px-gutter-md py-gutter-sm border-b border-sidebar-border bg-sidebar-surface">
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">rust · src/lib.rs (WASI 0.2 Guest)</span>
+                <button
+                  id="copy-code-btn"
+                  type="button"
+                  class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:text-on-sidebar hover:bg-sidebar transition-colors duration-state-change ease-state-change"
+                >
+                  <span class="material-symbols-outlined text-[15px]" aria-hidden="true">content_copy</span>
+                  <span id="copy-code-label" data-design-text-token="label-sm" class="font-label text-label-sm">Copy Code</span>
+                </button>
+              </div>
+              <pre id="code-block" class="p-gutter-md overflow-x-auto font-mono text-mono-md leading-relaxed"><code><span class="text-warm-terracotta">wit_bindgen::generate!</span>({
+    world: <span class="text-sage-emerald">"nova:research/summarizer"</span>,
+});
+
+<span class="text-warm-terracotta">struct</span> Component;
+
+<span class="text-warm-terracotta">impl</span> Guest <span class="text-warm-terracotta">for</span> Component {
+    <span class="text-warm-terracotta">fn</span> <span class="text-on-sidebar">score_relevance</span>(query: String, snippet: String) -&gt; <span class="text-sage-emerald">f32</span> {
+        <span class="text-on-sidebar-muted">// Deterministic cosine similarity over normalized embeddings</span>
+        <span class="text-sage-emerald">0.94</span>
+    }
+}
+
+export!(Component);</code></pre>
+            </div>
+
+            <!-- Message Actions Bar -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs">
+              <div class="flex items-center gap-gutter-xs">
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">refresh</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Regenerate</span>
+                </button>
+                <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">content_copy</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Copy</span>
+                </button>
+                <a href="./shared.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+                  <span data-design-text-token="label-md" class="font-label text-label-md">Share</span>
+                </a>
+              </div>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-outline tabular-nums">10:42 AM · 4 citations</span>
+            </div>
+          </article>
+        </div>
+      </main>
+
+      <!-- Bottom Composer -->
+      <footer class="px-gutter-lg pb-gutter-lg pt-gutter-sm flex justify-center">
+        <div class="w-full max-w-3xl bg-surface-container-lowest border border-stone-border rounded-lg p-gutter-md shadow-sm flex flex-col gap-gutter-sm">
+          <textarea
+            rows="2"
+            aria-label="Follow-up prompt"
+            placeholder="Ask a follow-up on WASI 0.2 memory pooling..."
+            class="w-full resize-none border-0 bg-transparent p-gutter-xs font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0"
+          ></textarea>
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-gutter-xs border-t border-stone-border">
+            <div class="flex items-center gap-gutter-sm">
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface bg-surface-container-low border border-stone-border px-gutter-sm py-gutter-xs rounded-full">Claude 3.7</span>
+              <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-sage-emerald font-label text-label-md">
+                <span class="material-symbols-outlined text-[15px] text-secondary" aria-hidden="true">public</span>
+                <span data-design-text-token="label-md">Web Search</span>
+              </span>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button type="button" aria-label="Attach file" class="inline-flex items-center justify-center w-9 h-9 rounded text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">attach_file</span>
+              </button>
+              <button type="button" aria-label="Send follow-up" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary hover:bg-warm-terracotta transition-colors duration-state-change ease-state-change">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      var toggleBtn = document.getElementById('sources-toggle');
+      var strip = document.getElementById('sources-strip');
+      var chevron = document.getElementById('sources-chevron');
+      if (toggleBtn && strip && chevron) {
+        toggleBtn.addEventListener('click', function () {
+          var expanded = toggleBtn.getAttribute('aria-expanded') === 'true';
+          toggleBtn.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+          strip.hidden = expanded;
+          chevron.textContent = expanded ? 'expand_more' : 'expand_less';
+        });
+      }
+
+      var copyBtn = document.getElementById('copy-code-btn');
+      var copyLabel = document.getElementById('copy-code-label');
+      if (copyBtn && copyLabel) {
+        copyBtn.addEventListener('click', function () {
+          copyLabel.textContent = 'Copied';
+          setTimeout(function () { copyLabel.textContent = 'Copy Code'; }, 1600);
+        });
+      }
+    })();
+  </script>
+  <script src="./app.js"></script>
+</body>
+</html>

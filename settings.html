@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Models &amp; Settings Console — NovaThread</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Deep Obsidian Collapsible Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-sidebar text-on-sidebar border-r border-sidebar-border flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="./index.html" class="flex items-center gap-gutter-sm rounded">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="#EA580C"/>
+              <path d="M14 5L22 19H6L14 5Z" stroke="#FAF9F6" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M14 11L18.5 19H9.5L14 11Z" stroke="#FAF9F6" stroke-width="1.25" stroke-linejoin="round" stroke-opacity="0.8"/>
+              <circle cx="14" cy="16" r="1.5" fill="#FAF9F6"/>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar tracking-tight">NovaThread</span>
+          </a>
+          <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <a
+          href="./index.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-warm-terracotta transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New Thread</span>
+        </a>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[16px] text-on-sidebar-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            aria-label="Search threads"
+            placeholder="Search threads..."
+            class="w-full pl-9 pr-10 py-gutter-xs rounded bg-sidebar-surface border border-sidebar-border text-on-sidebar font-body text-body-sm placeholder:text-on-sidebar-muted focus:border-warm-terracotta focus:ring-1 focus:ring-warm-terracotta"
+          >
+          <span class="font-mono text-mono-sm text-on-sidebar-muted absolute right-2.5 pointer-events-none">⌘K</span>
+        </div>
+
+        <nav aria-label="Thread history" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Today</span>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">WASI 0.2 Component Model Benchmarks</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Postgres 17 JSON_TABLE Migration</span>
+            </a>
+          </div>
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Yesterday</span>
+            <a href="./research.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Tavily RAG Chunking Strategy</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-sidebar-border">
+        <a href="./settings.html" aria-current="page" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded bg-sidebar-surface text-on-sidebar border border-sidebar-border">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Models &amp; Settings</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-sidebar-surface border border-sidebar-border flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">AM</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate">Aarav Mehta</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">Pro · Multi-LLM</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Settings Stage -->
+    <div class="flex-1 flex flex-col min-h-screen bg-surface">
+      <header class="bg-surface border-b border-stone-border px-gutter-lg py-gutter-md flex items-center justify-between">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-stone-border bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Models &amp; Settings Console</h1>
+        </div>
+        <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded bg-primary text-on-primary font-label text-label-md hover:bg-warm-terracotta transition-colors duration-state-change ease-state-change">
+          <span data-design-text-token="label-md">Save Preferences</span>
+        </button>
+      </header>
+
+      <main class="flex-1 px-gutter-lg py-gutter-xl flex justify-center">
+        <div class="w-full max-w-4xl flex flex-col gap-gutter-xl">
+          <!-- Multi-LLM Providers -->
+          <section aria-labelledby="providers-heading" class="flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="providers-heading" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Multi-LLM Providers</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Configure API credentials and default routing for frontier and local models.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md items-stretch">
+              <!-- OpenAI -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">OpenAI</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Connected</span>
+                  </div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">gpt-4o · o3-mini</p>
+                  <label class="flex flex-col gap-gutter-xs mt-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">API Key</span>
+                    <input type="password" value="sk-proj-••••••••••••49a1" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-stone-border font-mono text-mono-sm text-on-surface">
+                  </label>
+                </div>
+              </article>
+
+              <!-- Google Gemini -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Google Gemini</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Connected</span>
+                  </div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">gemini-2.5-pro · gemini-2.5-flash</p>
+                  <label class="flex flex-col gap-gutter-xs mt-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">API Key</span>
+                    <input type="password" value="AIzaSy••••••••••••88xQ" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-stone-border font-mono text-mono-sm text-on-surface">
+                  </label>
+                </div>
+              </article>
+
+              <!-- Anthropic -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Anthropic</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full">Connected</span>
+                  </div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">claude-3.7-sonnet · claude-3.5-haiku</p>
+                  <label class="flex flex-col gap-gutter-xs mt-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">API Key</span>
+                    <input type="password" value="sk-ant-••••••••••••22c9" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-stone-border font-mono text-mono-sm text-on-surface">
+                  </label>
+                </div>
+              </article>
+
+              <!-- Local Ollama -->
+              <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="h-full bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between">
+                    <h3 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Local Ollama</h3>
+                    <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full">Localhost</span>
+                  </div>
+                  <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant">qwen2.5:32b · deepseek-r1:14b</p>
+                  <label class="flex flex-col gap-gutter-xs mt-gutter-xs">
+                    <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Endpoint URL</span>
+                    <input type="url" value="http://localhost:11434" class="w-full px-gutter-sm py-gutter-xs rounded bg-surface-container-low border border-stone-border font-mono text-mono-sm text-on-surface">
+                  </label>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <!-- Tavily Web Search & Grounding -->
+          <section aria-labelledby="tavily-heading" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+              <div>
+                <h2 id="tavily-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Tavily Web Search Grounding</h2>
+                <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Automatically retrieve and cite live web sources when queries reference current events or documentation.</p>
+              </div>
+              <button type="button" role="switch" aria-checked="true" aria-label="Toggle Tavily Web Search" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-sage-emerald font-label text-label-md">
+                <span class="material-symbols-outlined text-[16px] text-secondary" aria-hidden="true">check_circle</span>
+                <span data-design-text-token="label-md">Enabled</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Custom System Prompt Presets -->
+          <section aria-labelledby="presets-heading" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div>
+              <h2 id="presets-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Custom System Prompt Presets</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Select or customize the base instruction injected into new threads.</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-gutter-sm">
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-primary text-on-primary font-label text-label-md">
+                <span data-design-text-token="label-md">Technical Synthesis</span>
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-stone-border text-on-surface font-label text-label-md hover:border-warm-terracotta">
+                <span data-design-text-token="label-md">Code Reviewer</span>
+              </button>
+              <button type="button" class="px-gutter-md py-gutter-xs rounded-full bg-surface-container-low border border-stone-border text-on-surface font-label text-label-md hover:border-warm-terracotta">
+                <span data-design-text-token="label-md">Concise Executive</span>
+              </button>
+            </div>
+            <textarea rows="3" aria-label="System prompt instruction" class="w-full rounded bg-surface-container-low border border-stone-border p-gutter-md font-mono text-mono-sm text-on-surface">Respond with primary-source precision. Cite inline [n] indices for every empirical claim and keep code blocks minimal and idiomatic.</textarea>
+          </section>
+
+          <!-- ARIA / Accessibility & Theme Preferences -->
+          <section aria-labelledby="a11y-heading" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 id="a11y-heading" data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Accessibility &amp; Interface Preferences</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+              <label class="flex items-center justify-between p-gutter-md rounded bg-surface-container-low border border-stone-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">High-Contrast Focus Rings (ARIA)</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Persistent 2px Terracotta keyboard outlines</span>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-warm-terracotta">
+              </label>
+              <label class="flex items-center justify-between p-gutter-md rounded bg-surface-container-low border border-stone-border cursor-pointer">
+                <div>
+                  <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface block">Monospace Telemetry Metrics</span>
+                  <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant">Show token latency &amp; model tags</span>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 rounded text-primary focus:ring-warm-terracotta">
+              </label>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>

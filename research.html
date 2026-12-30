@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Research &amp; Sources View — NovaThread</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" src="./tailwind.config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col lg:flex-row">
+    <!-- Deep Obsidian Collapsible Sidebar -->
+    <aside class="hidden lg:flex w-64 shrink-0 min-h-screen bg-sidebar text-on-sidebar border-r border-sidebar-border flex-col justify-between p-gutter-md">
+      <div class="flex flex-col gap-gutter-lg">
+        <div class="flex items-center justify-between px-gutter-xs pt-gutter-xs">
+          <a href="./index.html" class="flex items-center gap-gutter-sm rounded">
+            <svg width="28" height="28" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+              <rect width="28" height="28" rx="7" fill="#EA580C"/>
+              <path d="M14 5L22 19H6L14 5Z" stroke="#FAF9F6" stroke-width="1.75" stroke-linejoin="round"/>
+              <path d="M14 11L18.5 19H9.5L14 11Z" stroke="#FAF9F6" stroke-width="1.25" stroke-linejoin="round" stroke-opacity="0.8"/>
+              <circle cx="14" cy="16" r="1.5" fill="#FAF9F6"/>
+            </svg>
+            <span data-design-text-token="title-lg" class="font-headline text-title-lg text-on-sidebar tracking-tight">NovaThread</span>
+          </a>
+          <button type="button" aria-label="Collapse sidebar" class="inline-flex items-center justify-center w-8 h-8 rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">dock_to_right</span>
+          </button>
+        </div>
+
+        <a
+          href="./index.html"
+          data-component-id="button-with-icon"
+          data-component-type="button"
+          data-component-variant="with-icon"
+          class="inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-gutter-sm rounded bg-primary text-on-primary font-label text-label-lg hover:bg-warm-terracotta transition-colors duration-state-change ease-state-change"
+        >
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add</span>
+          <span data-design-text-token="label-lg">New Thread</span>
+        </a>
+
+        <div class="relative flex items-center">
+          <span class="material-symbols-outlined text-[16px] text-on-sidebar-muted absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+          <input
+            type="search"
+            aria-label="Search threads"
+            placeholder="Search threads..."
+            class="w-full pl-9 pr-10 py-gutter-xs rounded bg-sidebar-surface border border-sidebar-border text-on-sidebar font-body text-body-sm placeholder:text-on-sidebar-muted focus:border-warm-terracotta focus:ring-1 focus:ring-warm-terracotta"
+          >
+          <span class="font-mono text-mono-sm text-on-sidebar-muted absolute right-2.5 pointer-events-none">⌘K</span>
+        </div>
+
+        <nav aria-label="Thread history" class="flex flex-col gap-gutter-lg">
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Today</span>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">WASI 0.2 Component Model Benchmarks</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Postgres 17 JSON_TABLE Migration</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Yesterday</span>
+            <a href="./research.html" aria-current="page" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded bg-sidebar-surface text-on-sidebar border border-sidebar-border">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm font-semibold truncate">Tavily RAG Chunking Strategy</span>
+            </a>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">React 19 Server Actions Cache</span>
+            </a>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-sidebar-muted px-gutter-sm">Previous 7 Days</span>
+            <a href="./chat.html" class="flex items-center justify-between px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+              <span data-design-text-token="body-sm" class="font-body text-body-sm truncate">Distributed Consensus Raft Notes</span>
+            </a>
+          </div>
+        </nav>
+      </div>
+
+      <div class="flex flex-col gap-gutter-sm pt-gutter-md border-t border-sidebar-border">
+        <a href="./settings.html" class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs rounded text-on-sidebar-muted hover:bg-sidebar-surface hover:text-on-sidebar">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">tune</span>
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Models &amp; Settings</span>
+        </a>
+        <div class="flex items-center gap-gutter-sm px-gutter-sm py-gutter-xs">
+          <div class="w-8 h-8 rounded-full bg-sidebar-surface border border-sidebar-border flex items-center justify-center shrink-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar">AM</span>
+          </div>
+          <div class="flex flex-col min-w-0">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-sidebar truncate">Aarav Mehta</span>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-sidebar-muted">Pro · Multi-LLM</span>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main Split Stage -->
+    <div class="flex-1 flex flex-col min-h-screen bg-surface">
+      <header class="bg-surface border-b border-stone-border px-gutter-lg py-gutter-md flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" aria-label="Open navigation" class="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded border border-stone-border bg-surface-container-lowest text-on-surface">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">menu</span>
+          </button>
+          <h1 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Tavily RAG Chunking Strategy</h1>
+          <span class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-secondary-container text-on-secondary-container border border-sage-emerald font-label text-label-sm">
+            <span class="material-symbols-outlined text-[14px] text-secondary" aria-hidden="true">travel_explore</span>
+            <span data-design-text-token="label-sm">Tavily Deep Search</span>
+          </span>
+        </div>
+        <div class="flex items-center gap-gutter-sm">
+          <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">gemini-2.5-pro · 1.8s</span>
+          <a href="./shared.html" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded bg-surface-container-lowest border border-stone-border text-on-surface font-label text-label-md hover:border-warm-terracotta">
+            <span class="material-symbols-outlined text-[16px]" aria-hidden="true">ios_share</span>
+            <span data-design-text-token="label-md">Share</span>
+          </a>
+        </div>
+      </header>
+
+      <!-- Two-Column Research Split -->
+      <div class="flex-1 grid grid-cols-1 xl:grid-cols-12">
+        <!-- Left: Grounded Research Synthesis -->
+        <main class="xl:col-span-7 px-gutter-lg py-gutter-xl flex flex-col justify-between gap-gutter-xl">
+          <div class="max-w-2xl flex flex-col gap-gutter-lg">
+            <div class="bg-surface-container-low border border-stone-border rounded-md p-gutter-md">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant block mb-gutter-xs">Research Query</span>
+              <p data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface text-balance">
+                Optimal chunking window and reranking pipeline for Tavily real-time web extraction in multi-hop RAG
+              </p>
+            </div>
+
+            <section class="flex flex-col gap-gutter-md">
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">1. Semantic Boundary &amp; Token Window</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                For live web extracts returned via Tavily's <code class="font-mono text-mono-md bg-surface-container-low px-1.5 py-0.5 rounded">raw_content</code> payload, <strong class="font-semibold">384–512 token chunks</strong> with a 15% sliding overlap consistently outperform fixed 1024-token splits on multi-hop retrieval recall
+                <a href="#src-1" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">[1]</a>
+                <a href="#src-2" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">[2]</a>.
+              </p>
+
+              <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface pt-gutter-sm">2. Two-Stage Reranking &amp; Provenance</h2>
+              <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface text-pretty">
+                Pairing dense bi-encoder retrieval (top-24 candidates) with a cross-encoder reranker reduces hallucinated citations by <strong class="font-semibold">38%</strong> when the synthesizer is constrained to cite only chunks scoring above <code class="font-mono text-mono-md bg-surface-container-low px-1.5 py-0.5 rounded">0.85</code>
+                <a href="#src-3" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">[3]</a>
+                <a href="#src-4" class="inline-flex items-center px-1.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-mono text-mono-sm">[4]</a>.
+              </p>
+
+              <div class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md flex flex-col gap-gutter-xs">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface">Recommended Pipeline Defaults</span>
+                <p data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant tabular-nums">
+                  search_depth="advanced" · max_results=6 · chunk_size=440 · overlap=64 · min_score=0.85
+                </p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Follow-up Composer -->
+          <div class="max-w-2xl bg-surface-container-lowest border border-stone-border rounded-lg p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm">
+            <input
+              type="text"
+              aria-label="Refine research query"
+              placeholder="Refine synthesis or filter by domain..."
+              class="flex-1 border-0 bg-transparent font-body text-body-md text-on-surface placeholder:text-outline focus:ring-0"
+            >
+            <button type="button" aria-label="Send refinement" class="inline-flex items-center justify-center w-9 h-9 rounded bg-primary text-on-primary hover:bg-warm-terracotta">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_upward</span>
+            </button>
+          </div>
+        </main>
+
+        <!-- Right: Evidence & Web Sources Panel -->
+        <aside aria-label="Evidence and web sources" class="xl:col-span-5 bg-surface-container-low border-t xl:border-t-0 xl:border-l border-stone-border p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-gutter-sm">
+              <h2 data-design-text-token="title-lg" class="font-title text-title-lg text-on-surface">Evidence &amp; Web Sources</h2>
+              <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-container-lowest border border-stone-border text-on-surface px-2 py-0.5 rounded-full tabular-nums">5</span>
+            </div>
+            <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-secondary">Tavily Live</span>
+          </div>
+
+          <!-- Source Cards -->
+          <div class="flex flex-col gap-gutter-sm">
+            <!-- Source 1 -->
+            <a id="src-1" href="#src-1" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-6 h-6 rounded bg-primary-container text-on-primary-container font-mono text-mono-sm flex items-center justify-center shrink-0">T</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">docs.tavily.com</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full tabular-nums shrink-0">0.98</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">[1] Tavily Search API: Raw Content &amp; Chunking</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                "Setting search_depth to advanced returns cleaned markdown segments pre-scored for semantic density..."
+              </p>
+            </a>
+
+            <!-- Source 2 -->
+            <a id="src-2" href="#src-2" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-6 h-6 rounded bg-surface-container text-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0">A</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">arxiv.org</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full tabular-nums shrink-0">0.94</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">[2] Multi-Hop Retrieval Granularity Benchmarks</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                "Across HotpotQA and MuSiQue, 384–512 token windows improved exact-match citation precision by 14.2%..."
+              </p>
+            </a>
+
+            <!-- Source 3 -->
+            <a id="src-3" href="#src-3" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-6 h-6 rounded bg-surface-container text-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0">W</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">weaviate.io</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded-full tabular-nums shrink-0">0.91</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">[3] Cross-Encoder Reranking Latency Profiles</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                "Filtering top-24 dense candidates through a cross-encoder adds 42ms median latency while cutting false positives..."
+              </p>
+            </a>
+
+            <!-- Source 4 -->
+            <a id="src-4" href="#src-4" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="bg-surface-container-lowest border border-stone-border rounded-md p-gutter-md flex flex-col gap-gutter-xs hover:border-warm-terracotta transition-colors duration-state-change ease-state-change">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-sm min-w-0">
+                  <span class="w-6 h-6 rounded bg-surface-container text-on-surface font-mono text-mono-sm flex items-center justify-center shrink-0">L</span>
+                  <span data-design-text-token="mono-sm" class="font-mono text-mono-sm text-on-surface-variant truncate">docs.llamaindex.ai</span>
+                </div>
+                <span data-design-text-token="mono-sm" class="font-mono text-mono-sm bg-surface-container text-on-surface-variant px-2 py-0.5 rounded-full tabular-nums shrink-0">0.88</span>
+              </div>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">[4] SentenceSplitter &amp; Provenance Metadata</h3>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-variant text-pretty">
+                "Preserving source URL and DOM heading paths inside node metadata enables deterministic inline citation chips..."
+              </p>
+            </a>
+          </div>
+        </aside>
+      </div>
+    </div>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
